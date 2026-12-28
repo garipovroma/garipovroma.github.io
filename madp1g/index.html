@@ -113,6 +113,11 @@ figure{margin-top:30px}
 @media(max-width:560px){.social span,.social .arrow{display:none}.social{padding:0}.tools{gap:6px}#music{padding:0 12px;font-size:14px;gap:5px}}
 @media(max-width:365px){.monogram{display:none}nav .home{padding:0}#music{padding:0 9px;font-size:13px}}
 #music{width:44px;height:44px;padding:0;justify-content:center}
+#music[data-blocked]{background:#1767e5;box-shadow:0 0 0 4px #1767e51c}
+@media(prefers-reduced-motion:no-preference){
+  #music[data-blocked]{animation:soundCue 1.6s ease-out 3}
+  @keyframes soundCue{from{box-shadow:0 0 0 1px #1767e566}to{box-shadow:0 0 0 12px transparent}}
+}
 </style>
 </head>
 <body>
@@ -192,38 +197,48 @@ checkCue();
 (() => {
   const audio = document.getElementById('track');
   const button = document.getElementById('music');
-  audio.volume = 0.2;
-  let allowRetry = true;
-  function refresh() {
-    button.toggleAttribute('data-playing', !audio.paused);
-    button.setAttribute('aria-label', audio.paused ? 'Play music' : 'Stop music');
+  try { audio.volume = 0.2; } catch {}
+  let retryAllowed = true;
+  let started = false;
+  let attempt = 0;
+  function show(playing, blocked = false) {
+    started = playing;
+    button.toggleAttribute('data-playing', playing);
+    button.toggleAttribute('data-blocked', blocked);
+    button.setAttribute('aria-label', playing ? 'Stop music' : 'Play music');
   }
   function start() {
+    const id = ++attempt;
     if (audio.error) audio.load();
-    audio.play().catch(refresh);
-    refresh();
+    audio.play().catch(() => {
+      if (id === attempt && !started) show(false, true);
+    });
   }
-  audio.addEventListener('playing', () => { allowRetry = false; refresh(); });
-  for (const event of ['pause','ended','error']) audio.addEventListener(event,refresh);
+  audio.addEventListener('playing', () => {
+    retryAllowed = false;
+    show(true);
+  });
+  for (const event of ['pause','ended','error']) audio.addEventListener(event, () => show(false, retryAllowed));
   button.addEventListener('click', () => {
-    allowRetry = false;
-    if (audio.paused) return start();
+    if (!started || audio.paused) return start();
+    retryAllowed = false;
+    ++attempt;
     audio.autoplay = false;
     audio.pause();
     audio.currentTime = 0;
-    refresh();
+    show(false);
   });
   function retry(event) {
-    if (!allowRetry || !audio.paused || button.contains(event.target)) return;
+    if (!retryAllowed || button.contains(event.target)) return;
     if (event.type === 'keydown' && (event.repeat || event.key === 'Escape' ||
         event.metaKey || event.ctrlKey || event.altKey)) return;
     start();
   }
-  for (const type of ['click', 'touchend', 'keydown']) {
+  for (const type of ['pointerup','touchend','click','keydown']) {
     document.addEventListener(type, retry, {capture:true, passive:true});
   }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && allowRetry && audio.paused) start();
+    if (!document.hidden && retryAllowed && audio.paused) start();
   });
   start();
 })();
