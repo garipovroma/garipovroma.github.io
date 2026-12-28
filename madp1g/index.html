@@ -7,31 +7,34 @@
 <meta name="description" content="Meet madp1g, a Codex pet. Install madp1g and watch a Python regression demo.">
 <meta property="og:image" content="https://garipovroma.github.io/madp1g/pig-hd.jpg">
 <link rel="icon" href="pig-hd.jpg">
-<script>
-const counter = 104582344;
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+const counter = 116143398;
 const analyticsEnabled = (() => {
-  if (location.hostname !== 'garipovroma.github.io') return false;
-  const key = 'madp1g.exclude';
-  try {
-    if (location.hash === '#exclude-me') localStorage.setItem(key, '1');
-    if (location.hash === '#include-me') localStorage.removeItem(key);
-    return !localStorage.getItem(key);
-  } catch { return location.hash !== '#exclude-me'; }
+    if (location.hostname !== 'garipovroma.github.io') return false;
+    const key = 'madp1g.exclude';
+    try {
+        if (location.hash === '#exclude-me') localStorage.setItem(key, '1');
+        if (location.hash === '#include-me') localStorage.removeItem(key);
+        return !localStorage.getItem(key);
+    } catch { return location.hash !== '#exclude-me'; }
 })();
 if (analyticsEnabled) {
-  window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
-  window.ym.l = Date.now();
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counter;
-  document.head.appendChild(tag);
-  window.ym(counter, 'init', {trackLinks:true, accurateTrackBounce:true, webvisor:false});
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116143398', 'ym');
+
+    ym(116143398, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 }
 function trackGoal(name) {
-  if (!analyticsEnabled) return;
-  try { window.ym(counter, 'reachGoal', name); } catch {}
+    if (!analyticsEnabled) return;
+    try { window.ym(counter, 'reachGoal', name); } catch {}
 }
 </script>
+<!-- /Yandex.Metrika counter -->
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#101010;background:white;font:18px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -93,6 +96,7 @@ figure{margin-top:30px}figcaption{font-size:14px}
 </style>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/116143398" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="6"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol></svg>
 <main>
 <nav aria-label="Roman Garipov">
