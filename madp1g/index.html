@@ -104,6 +104,14 @@ figure{margin-top:30px}
 }
 @media(max-width:420px){.social .arrow,.repo .arrow{display:none}.repo{padding:0 11px;font-size:14px;gap:6px}.split a{padding:0 12px;gap:7px}.split button{width:42px}.install{font-size:15px}.actions{gap:7px}}
 @media(max-width:350px){.social span{display:none}}
+.tools{display:flex;align-items:center;gap:10px}
+#music{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:#161616;color:white;border-radius:24px;padding:0 16px;font-size:15px;font-weight:600}
+#music:hover{background:#333}
+#music svg{fill:currentColor;stroke:none}
+#music .stop,#music[data-playing] .play{display:none}
+#music[data-playing] .stop{display:block}
+@media(max-width:560px){.social span,.social .arrow{display:none}.social{padding:0}.tools{gap:6px}#music{padding:0 12px;font-size:14px;gap:5px}}
+@media(max-width:365px){.monogram{display:none}nav .home{padding:0}#music{padding:0 9px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -112,7 +120,11 @@ figure{margin-top:30px}
 <main>
 <nav aria-label="Roman Garipov">
 <a class="home" href="/" aria-label="Roman Garipov homepage"><span class="monogram" aria-hidden="true">RG</span>Roman Garipov</a>
+<div class="tools">
+<audio id="track" src="music.mp3" loop preload="none"></audio>
+<button type="button" id="music" title="madk1d — цена"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 2.5 17 10 5 17.5Z"/><rect class="stop" x="4" y="4" width="12" height="12" rx="2"/></svg><span>Play music</span></button>
 <a class="social" href="https://x.com/garipovroma" target="_blank" rel="noopener" aria-label="Roman Garipov on X"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.5-7.2L4.6 22H1.5l8-9.2L1 2h7.1l5 6.6zM17.5 20h1.9L7 3.9H5z"/></svg><span>@garipovroma</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
 </nav>
 <header>
 <div>
@@ -174,6 +186,30 @@ const checkCue=()=>{
 addEventListener('scroll',checkCue,{passive:true});
 addEventListener('resize',checkCue,{passive:true});
 checkCue();
+</script>
+<script>
+(() => {
+  const audio = document.getElementById('track');
+  const button = document.getElementById('music');
+  const label = button.querySelector('span');
+  audio.volume = 0.2;
+  function refresh() {
+    button.toggleAttribute('data-playing', !audio.paused);
+    label.textContent = audio.paused ? 'Play music' : 'Stop music';
+  }
+  function start() {
+    audio.play().catch(refresh);
+    refresh();
+  }
+  for (const event of ['playing','pause','ended','error']) audio.addEventListener(event,refresh);
+  button.addEventListener('click', () => {
+    if (audio.paused) return start();
+    audio.pause();
+    audio.currentTime = 0;
+    refresh();
+  });
+  start();
+})();
 </script>
 </body>
 </html>
