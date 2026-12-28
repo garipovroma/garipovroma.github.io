@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>madp1g — Codex pet</title>
 <meta name="description" content="Meet madp1g, a Codex pet. Install madp1g and watch a Python regression demo.">
-<meta property="og:image" content="https://garipovroma.github.io/madp1g/pig.jpg">
-<link rel="icon" href="pig.jpg">
+<meta property="og:image" content="https://garipovroma.github.io/madp1g/pig-hd.jpg">
+<link rel="icon" href="pig-hd.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#101010;background:white;font:18px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -19,6 +19,10 @@ a,button{display:flex;align-items:center;justify-content:center;gap:12px;backgro
 a:hover,button:hover{background:#f5f5f5}
 :focus-visible{outline:3px solid #0968df;outline-offset:2px;z-index:2}
 .install{position:relative;width:max-content;max-width:100%;z-index:3;font-size:20px;font-weight:500;margin-left:4px}
+.actions{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);flex-wrap:wrap}
+.repo{font-size:18px;font-weight:500;gap:5px;padding:12px 4px}
+.repo svg{width:18px;height:18px}
+.repo:hover{text-decoration:underline;text-underline-offset:4px;background:white}
 .split{display:flex;border:1.5px solid #bcbcbc;border-radius:40px;height:60px}
 .split a{padding:0 20px 0 24px;border-radius:40px 0 0 40px}
 .split button{width:55px;border-left:1px solid #ddd;border-radius:0 40px 40px 0}
@@ -36,7 +40,9 @@ figcaption{display:flex;justify-content:center;align-items:center;font-size:16px
 main{padding-top:30px}
 header{display:flex;flex-direction:column;text-align:center}
 h1{font-size:clamp(62px,19vw,108px);margin-bottom:24px}
-.install{margin:auto;font-size:17px}
+.actions{justify-content:center;gap:12px}
+.repo{font-size:16px}
+.install{margin:0;font-size:17px}
 .split{height:52px}
 header video{width:min(92%,370px);margin:26px auto 0}
 figure{margin-top:30px}figcaption{font-size:14px}
@@ -49,7 +55,7 @@ figure{margin-top:30px}figcaption{font-size:14px}
 <header>
 <div>
 <h1>madp1g<span>Codex pet</span></h1>
-<div class="install">
+<div class="actions"><div class="install">
 <div class="split">
 <a id="adopt" href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Install in Codex</a>
 <button id="toggle" aria-expanded="false" aria-label="Installation options" aria-controls="options"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
@@ -60,11 +66,12 @@ figure{margin-top:30px}figcaption{font-size:14px}
 <button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4H6a3 3 0 0 0-3 3v9"/></svg><span aria-live="polite">Copy prompt</span></button>
 </div>
 </div>
-</div>
-<video width="588" height="540" muted playsinline loop poster="pig.jpg" src="pig.mp4" aria-label="madp1g waving, running and jumping"></video>
+<a class="repo" href="https://github.com/garipovroma/madp1g-codex-pet">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></div>
+<video width="588" height="540" muted playsinline loop poster="pig-hd.jpg" src="pig-hd.mp4" aria-label="madp1g waving, running and jumping"></video>
 </header>
 <figure>
-<video width="840" height="720" muted playsinline loop poster="fit.jpg" src="fit.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
+<video width="840" height="720" muted playsinline loop poster="fit.jpg" src="fit-hd.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
 <figcaption><button id="motion">Pause demos</button></figcaption></figure>
 </main>
 <script>
