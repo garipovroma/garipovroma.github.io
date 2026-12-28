@@ -38,7 +38,7 @@ function trackGoal(name) {
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#101010;background:white;font:18px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-main{width:min(90%,1080px);margin:auto;padding:16px 0 clamp(36px,6vw,90px)}
+main{width:min(92%,680px);margin:auto;padding:16px 0 clamp(36px,6vw,72px)}
 nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(22px,3vw,40px)}
 nav a{min-height:44px;min-width:44px;gap:7px;font-size:16px;font-weight:500;padding:0 4px}
 nav a{font-weight:600;letter-spacing:-.03em;border-radius:30px;gap:10px}
@@ -57,15 +57,16 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .demo-cue svg{animation:nudge 2.2s ease-in-out infinite}
 }
 nav svg{width:18px;height:18px}
-header{display:grid;grid-template-columns:53% 47%;align-items:center}
-h1{font:900 min(10.9vw,131px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.047em;margin:0 0 38px; color:black}
-h1 span{display:block;font:700 .57em/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:.28em 0 0 .04em}
-video{display:block;width:100%;height:auto;cursor:pointer}
+header{display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font:900 clamp(62px,18vw,108px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.047em;margin:0 0 26px;color:black}
+h1 span{display:block;font:700 .57em/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:.28em 0 0}
+video{display:block;width:100%;height:auto}
+header video{width:min(92%,370px);margin:26px auto 0}
 a,button{display:flex;align-items:center;justify-content:center;gap:12px;background:white;font:inherit;color:inherit;border:0;text-decoration:none;cursor:pointer}
 a:hover,button:hover{background:#f5f5f5}
 :focus-visible{outline:3px solid #0968df;outline-offset:2px;z-index:2}
-.install{position:relative;width:max-content;max-width:100%;z-index:3;font-size:20px;font-weight:500;margin-left:4px}
-.actions{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);flex-wrap:wrap}
+.install{position:relative;width:max-content;max-width:100%;z-index:3;font-size:19px;font-weight:500}
+.actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .repo{font-size:17px;font-weight:600;gap:9px;padding:0 17px;border-radius:40px;height:54px;background:#f4f4f5;letter-spacing:-.02em}
 .repo svg{width:18px;height:18px}
 .repo .mark{width:23px;height:23px}
@@ -79,25 +80,27 @@ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 #options>:not(hr){width:100%;justify-content:flex-start;border-radius:14px;padding:14px}
 #options a{font-weight:600}
 hr{border:none;border-top:1px solid #ddd;margin:5px}
-figure{margin:clamp(24px,3vw,40px) auto 0;width:min(100%,660px);position:relative;scroll-margin-top:16px}
+figure{margin:clamp(24px,3vw,36px) auto 0;width:100%;position:relative;scroll-margin-top:16px}
 .demo-cue{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;width:44px;height:44px;padding:0;background:transparent;color:rgba(16,16,16,.34);transition:opacity .28s ease,transform .28s ease}
 .demo-cue:hover,.demo-cue:focus-visible{background:transparent;color:rgba(16,16,16,.65)}
 .demo-cue svg{width:28px;height:28px;stroke-width:1.7}
 .demo-cue.is-hidden{opacity:0;pointer-events:none;transform:translate(-50%,6px)}
 .demo-cue.is-hidden svg{animation:none}
-figcaption{display:flex;justify-content:center;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.02em;padding:0}
-#motion{border-radius:24px;color:#545454;padding:9px 13px;font-size:14px;font-weight:400}
+footer{margin:clamp(32px,5vw,48px) auto 0;padding-top:20px;border-top:1px solid #ececec;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;color:#545454;font-size:15px;letter-spacing:-.01em}
+footer .links{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}
+footer a{display:inline-flex;gap:6px;color:#101010;font-weight:500;padding:4px 9px;border-radius:999px;min-height:36px}
+footer a:hover{background:#f4f4f5}
+footer .mark{stroke:none;fill:currentColor;width:15px;height:15px}
+footer .sep{color:#a1a1aa}
 @media(max-width:700px){
 main{padding-top:6px}
-header{display:flex;flex-direction:column;text-align:center}
-h1{font-size:clamp(62px,19vw,108px);margin-bottom:24px}
-.actions{justify-content:center;gap:12px}
+h1{margin-bottom:24px}
+.actions{gap:12px}
 .repo{font-size:16px;height:48px}
 nav a{font-size:14px;gap:6px}.social{padding:0 10px;font-size:13px}.home .monogram{width:30px;height:30px;font-size:12px}
-.install{margin:0;font-size:17px}
+.install{font-size:17px}
 .split{height:52px}
-header video{width:min(92%,370px);margin:26px auto 0}
-figure{margin-top:30px}figcaption{font-size:14px}
+figure{margin-top:30px}
 }
 @media(max-width:420px){.social .arrow,.repo .arrow{display:none}.repo{padding:0 11px;font-size:14px;gap:6px}.split a{padding:0 12px;gap:7px}.split button{width:42px}.install{font-size:15px}.actions{gap:7px}}
 @media(max-width:350px){.social span{display:none}}
@@ -127,12 +130,20 @@ figure{margin-top:30px}figcaption{font-size:14px}
 </div>
 <a class="repo" target="_blank" rel="noopener" href="https://github.com/garipovroma/madp1g-codex-pet"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.13c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </div></div>
-<video width="588" height="540" muted playsinline loop poster="pig-hd.jpg" src="pig-hd.mp4" aria-label="madp1g waving, running and jumping"></video>
+<video width="588" height="540" autoplay muted playsinline loop poster="pig-hd.jpg" src="pig-hd.mp4" aria-label="madp1g waving, running and jumping"></video>
 </header>
 <a class="demo-cue is-hidden" href="#demo" aria-label="Scroll to demo" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
 <figure id="demo">
-<video width="840" height="720" muted playsinline loop poster="fit.jpg" src="fit-hd.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
-<figcaption><button id="motion">Pause demos</button></figcaption></figure>
+<video width="840" height="720" autoplay muted playsinline loop poster="fit.jpg" src="fit-hd.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
+</figure>
+<footer>
+<span>Questions? Hit me up on</span>
+<span class="links">
+<a href="https://t.me/garipovroma" target="_blank" rel="noopener"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.9 4.6 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 6.5c.4-.4-.1-.6-.6-.2L6 13.5 1.1 12c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.5 1.6Z"/></svg>t.me/garipovroma</a>
+<span class="sep" aria-hidden="true">/</span>
+<a href="https://x.com/garipovroma" target="_blank" rel="noopener"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.5-7.2L4.6 22H1.5l8-9.2L1 2h7.1l5 6.6zM17.5 20h1.9L7 3.9H5z"/></svg>x.com/garipovroma</a>
+</span>
+</footer>
 </main>
 <script>
 const $=s=>document.querySelector(s), toggle=$('#toggle'),menu=$('#options');
@@ -151,14 +162,6 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(message);trackGoal('madp1g_copy_prompt');$('#copy span').textContent='Copied!';setTimeout(()=>$('#copy span').textContent='Copy prompt',1800)}
  catch{window.prompt('Copy this prompt',message)}
 };
-const videos=[...document.querySelectorAll('video')],motion=$('#motion');
-let playing=false;
-function play(on){
- playing=on;motion.textContent=on?'Pause demos':'Play demos';
- for(const video of videos){video.muted=true;if(on)video.play().catch(()=>{if(playing&&videos.every(v=>v.paused))play(false)});else video.pause()}
-}
-for(const el of [...videos,motion])el.onclick=()=>play(!playing);
-play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 const demoCue=$('.demo-cue'),demoVideo=$('#demo video');
 const checkCue=()=>{
  const r=demoVideo.getBoundingClientRect();

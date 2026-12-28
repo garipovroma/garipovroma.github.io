@@ -91,6 +91,64 @@
       border-top: 1px solid rgba(100, 116, 139, 0.25);
       margin: 18px 0;
     }
+
+    .holiday-banner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #faf6f5;
+      border: 1.5px solid rgba(178, 34, 34, 0.35);
+      color: var(--fg);
+      font-size: 0.94rem;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .holiday-banner:hover {
+      background: #f5ecea;
+      border-color: rgba(178, 34, 34, 0.58);
+      text-decoration: none;
+    }
+    .holiday-muted { color: var(--muted); }
+    .holiday-pet {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .holiday-pet img {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .holiday-name {
+      text-decoration: underline;
+      text-decoration-color: rgba(178, 34, 34, 0.65);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .holiday-arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+    .holiday-banner:hover .holiday-arrow {
+      transform: translateX(3px);
+    }
+    @media (max-width: 820px) {
+      .holiday-banner {
+        border-radius: 18px;
+        justify-content: center;
+        text-align: center;
+        margin: 0 auto;
+        font-size: 0.9rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -137,6 +195,10 @@
 
     <!-- RIGHT COLUMN / MAIN CONTENT -->
     <main>
+      <a class="holiday-banner" href="madp1g/">
+        <span><span aria-hidden="true">🎄</span> <span class="holiday-muted">Happy holidays!</span> Take a look at my Codex pet:</span>
+        <span class="holiday-pet"><img src="madp1g/favicon.png" alt="" width="20" height="20"><span class="holiday-name">madp1g</span><span class="holiday-arrow" aria-hidden="true">→</span></span>
+      </a>
 
       <section id="bio">
         <h2>Bio</h2>
