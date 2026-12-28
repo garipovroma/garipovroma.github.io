@@ -29,8 +29,8 @@ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 #options>:not(hr){width:100%;justify-content:flex-start;border-radius:14px;padding:14px}
 #options a{font-weight:600}
 hr{border:none;border-top:1px solid #ddd;margin:5px}
-figure{margin:clamp(44px,6vw,80px) auto 0;width:min(100%,660px);position:relative}
-figcaption{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.02em;border-top:1px solid #e6e6e6;padding:18px 0 0}
+figure{margin:clamp(24px,3vw,40px) auto 0;width:min(100%,660px);position:relative}
+figcaption{display:flex;justify-content:center;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.02em;padding:0}
 #motion{border-radius:24px;color:#545454;padding:9px 13px;font-size:14px;font-weight:400}
 @media(max-width:700px){
 main{padding-top:30px}
@@ -64,9 +64,8 @@ figure{margin-top:30px}figcaption{font-size:14px}
 <video width="588" height="540" muted playsinline loop poster="pig.jpg" src="pig.mp4" aria-label="madp1g waving, running and jumping"></video>
 </header>
 <figure>
-<figcaption>Linear regression in Python<button id="motion">Pause demos</button></figcaption>
 <video width="840" height="720" muted playsinline loop poster="fit.jpg" src="fit.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
-</figure>
+<figcaption><button id="motion">Pause demos</button></figcaption></figure>
 </main>
 <script>
 const $=s=>document.querySelector(s), toggle=$('#toggle'),menu=$('#options');
