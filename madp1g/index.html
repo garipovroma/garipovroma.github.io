@@ -7,13 +7,49 @@
 <meta name="description" content="Meet madp1g, a Codex pet. Install madp1g and watch a Python regression demo.">
 <meta property="og:image" content="https://garipovroma.github.io/madp1g/pig-hd.jpg">
 <link rel="icon" href="pig-hd.jpg">
+<script>
+const counter = 104582344;
+const analyticsEnabled = (() => {
+  if (location.hostname !== 'garipovroma.github.io') return false;
+  const key = 'madp1g.exclude';
+  try {
+    if (location.hash === '#exclude-me') localStorage.setItem(key, '1');
+    if (location.hash === '#include-me') localStorage.removeItem(key);
+    return !localStorage.getItem(key);
+  } catch { return location.hash !== '#exclude-me'; }
+})();
+if (analyticsEnabled) {
+  window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counter;
+  document.head.appendChild(tag);
+  window.ym(counter, 'init', {trackLinks:true, accurateTrackBounce:true, webvisor:false});
+}
+function trackGoal(name) {
+  if (!analyticsEnabled) return;
+  try { window.ym(counter, 'reachGoal', name); } catch {}
+}
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#101010;background:white;font:18px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 main{width:min(90%,1080px);margin:auto;padding:16px 0 clamp(36px,6vw,90px)}
 nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(22px,3vw,40px)}
 nav a{min-height:44px;min-width:44px;gap:7px;font-size:16px;font-weight:500;padding:0 4px}
-nav a:hover{background:white;text-decoration:underline;text-underline-offset:4px}
+nav a{font-weight:600;letter-spacing:-.03em;border-radius:30px;gap:10px}
+nav .home{padding:4px 14px 4px 4px}
+.monogram{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e92512;color:white;font:800 14px Arial,sans-serif;letter-spacing:-1px}
+.social{padding:0 15px;border:1px solid #dedede;font-size:15px}
+.social .mark,.repo .mark{stroke:none;fill:currentColor;width:19px;height:19px}
+.social:hover,.repo:hover{background:#161616;color:white;border-color:#161616}
+.home:hover{background:#f6f6f6}
+@media(prefers-reduced-motion:no-preference){
+nav a,.repo,.arrow,.monogram{transition:transform .18s ease,background .18s,color .18s}
+.home:hover .monogram{transform:rotate(-10deg)}
+a:hover .arrow{transform:translate(2px,-2px)}
+}
 nav svg{width:18px;height:18px}
 header{display:grid;grid-template-columns:53% 47%;align-items:center}
 h1{font:900 min(10.9vw,131px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.047em;margin:0 0 38px; color:black}
@@ -24,9 +60,9 @@ a:hover,button:hover{background:#f5f5f5}
 :focus-visible{outline:3px solid #0968df;outline-offset:2px;z-index:2}
 .install{position:relative;width:max-content;max-width:100%;z-index:3;font-size:20px;font-weight:500;margin-left:4px}
 .actions{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);flex-wrap:wrap}
-.repo{font-size:18px;font-weight:500;gap:5px;padding:12px 4px}
+.repo{font-size:17px;font-weight:600;gap:9px;padding:0 17px;border-radius:40px;height:54px;background:#f4f4f5;letter-spacing:-.02em}
 .repo svg{width:18px;height:18px}
-.repo:hover{text-decoration:underline;text-underline-offset:4px;background:white}
+.repo .mark{width:23px;height:23px}
 .split{display:flex;border:1.5px solid #bcbcbc;border-radius:40px;height:60px}
 .split a{padding:0 20px 0 24px;border-radius:40px 0 0 40px}
 .split button{width:55px;border-left:1px solid #ddd;border-radius:0 40px 40px 0}
@@ -45,36 +81,39 @@ main{padding-top:6px}
 header{display:flex;flex-direction:column;text-align:center}
 h1{font-size:clamp(62px,19vw,108px);margin-bottom:24px}
 .actions{justify-content:center;gap:12px}
-.repo{font-size:16px}
+.repo{font-size:16px;height:48px}
+nav a{font-size:14px;gap:6px}.social{padding:0 10px;font-size:13px}.home .monogram{width:30px;height:30px;font-size:12px}
 .install{margin:0;font-size:17px}
 .split{height:52px}
 header video{width:min(92%,370px);margin:26px auto 0}
 figure{margin-top:30px}figcaption{font-size:14px}
 }
+@media(max-width:420px){.social .arrow,.repo .arrow{display:none}.repo{padding:0 11px;font-size:14px;gap:6px}.split a{padding:0 12px;gap:7px}.split button{width:42px}.install{font-size:15px}.actions{gap:7px}}
+@media(max-width:350px){.social span{display:none}}
 </style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="6"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol></svg>
 <main>
 <nav aria-label="Roman Garipov">
-<a href="/" aria-label="Roman Garipov homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Roman Garipov</a>
-<a href="https://x.com/garipovroma" target="_blank" rel="noopener" aria-label="Roman Garipov on X">X<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="home" href="/" aria-label="Roman Garipov homepage"><span class="monogram" aria-hidden="true">RG</span>Roman Garipov</a>
+<a class="social" href="https://x.com/garipovroma" target="_blank" rel="noopener" aria-label="Roman Garipov on X"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.5-7.2L4.6 22H1.5l8-9.2L1 2h7.1l5 6.6zM17.5 20h1.9L7 3.9H5z"/></svg><span>@garipovroma</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </nav>
 <header>
 <div>
 <h1>madp1g<span>Codex pet</span></h1>
 <div class="actions"><div class="install">
 <div class="split">
-<a id="adopt" href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Install in Codex</a>
+<a id="adopt" target="_blank" rel="noopener" href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Install in Codex</a>
 <button id="toggle" aria-expanded="false" aria-label="Installation options" aria-controls="options"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
 </div>
 <div hidden id="options">
-<a href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Codex</a>
+<a target="_blank" rel="noopener" href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Codex</a>
 <hr>
 <button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4H6a3 3 0 0 0-3 3v9"/></svg><span aria-live="polite">Copy prompt</span></button>
 </div>
 </div>
-<a class="repo" href="https://github.com/garipovroma/madp1g-codex-pet">GitHub<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="repo" target="_blank" rel="noopener" href="https://github.com/garipovroma/madp1g-codex-pet"><svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.13c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </div></div>
 <video width="588" height="540" muted playsinline loop poster="pig-hd.jpg" src="pig-hd.mp4" aria-label="madp1g waving, running and jumping"></video>
 </header>
@@ -84,6 +123,11 @@ figure{margin-top:30px}figcaption{font-size:14px}
 </main>
 <script>
 const $=s=>document.querySelector(s), toggle=$('#toggle'),menu=$('#options');
+for(const link of document.querySelectorAll('.install a, .repo')){
+ const goal=link.matches('.repo')?'madp1g_github':'madp1g_install';
+ link.addEventListener('click',()=>trackGoal(goal));
+ link.addEventListener('auxclick',e=>{if(e.button===1)trackGoal(goal)});
+}
 function expand(open){menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
 toggle.onclick=()=>expand(menu.hidden);
 document.addEventListener('click',e=>{if(!e.target.closest('.install'))expand(false)});
@@ -91,7 +135,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){expan
 $('.install').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('.install').contains(e.relatedTarget))expand(false)});
 $('#copy').onclick=async()=>{
  const message='Use Pets to adopt madp1g from '+$('#adopt').href+' and select it as my active pet. If I already have madp1g, select the existing one.';
- try{await navigator.clipboard.writeText(message);$('#copy span').textContent='Copied!';setTimeout(()=>$('#copy span').textContent='Copy prompt',1800)}
+ try{await navigator.clipboard.writeText(message);trackGoal('madp1g_copy_prompt');$('#copy span').textContent='Copied!';setTimeout(()=>$('#copy span').textContent='Copy prompt',1800)}
  catch{window.prompt('Copy this prompt',message)}
 };
 const videos=[...document.querySelectorAll('video')],motion=$('#motion');
