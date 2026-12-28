@@ -49,9 +49,12 @@ nav .home{padding:4px 14px 4px 4px}
 .social:hover,.repo:hover{background:#161616;color:white;border-color:#161616}
 .home:hover{background:#f6f6f6}
 @media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
 nav a,.repo,.arrow,.monogram{transition:transform .18s ease,background .18s,color .18s}
 .home:hover .monogram{transform:rotate(-10deg)}
 a:hover .arrow{transform:translate(2px,-2px)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.demo-cue svg{animation:nudge 2s ease-in-out infinite}
 }
 nav svg{width:18px;height:18px}
 header{display:grid;grid-template-columns:53% 47%;align-items:center}
@@ -76,20 +79,24 @@ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 #options>:not(hr){width:100%;justify-content:flex-start;border-radius:14px;padding:14px}
 #options a{font-weight:600}
 hr{border:none;border-top:1px solid #ddd;margin:5px}
-figure{margin:clamp(24px,3vw,40px) auto 0;width:min(100%,660px);position:relative}
+figure{margin:clamp(24px,3vw,40px) auto 0;width:min(100%,660px);position:relative;scroll-margin-top:16px}
+.demo-cue{display:none}
 figcaption{display:flex;justify-content:center;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.02em;padding:0}
 #motion{border-radius:24px;color:#545454;padding:9px 13px;font-size:14px;font-weight:400}
 @media(max-width:700px){
 main{padding-top:6px}
+nav{margin-bottom:14px}
 header{display:flex;flex-direction:column;text-align:center}
-h1{font-size:clamp(62px,19vw,108px);margin-bottom:24px}
+h1{font-size:clamp(62px,19vw,108px);margin-bottom:18px}
 .actions{justify-content:center;gap:12px}
 .repo{font-size:16px;height:48px}
 nav a{font-size:14px;gap:6px}.social{padding:0 10px;font-size:13px}.home .monogram{width:30px;height:30px;font-size:12px}
 .install{margin:0;font-size:17px}
 .split{height:52px}
-header video{width:min(92%,370px);margin:26px auto 0}
-figure{margin-top:30px}figcaption{font-size:14px}
+header video{width:min(82%,310px);margin:18px auto 0}
+.demo-cue{display:flex;width:max-content;margin:14px auto 0;padding:8px 15px;min-height:40px;gap:6px;border:1px solid #e4e4e7;border-radius:999px;font-size:14px;font-weight:500;color:#545454;letter-spacing:-.01em}
+.demo-cue svg{width:16px;height:16px;stroke-width:2}
+figure{margin-top:22px}figcaption{font-size:14px}
 }
 @media(max-width:420px){.social .arrow,.repo .arrow{display:none}.repo{padding:0 11px;font-size:14px;gap:6px}.split a{padding:0 12px;gap:7px}.split button{width:42px}.install{font-size:15px}.actions{gap:7px}}
 @media(max-width:350px){.social span{display:none}}
@@ -121,7 +128,8 @@ figure{margin-top:30px}figcaption{font-size:14px}
 </div></div>
 <video width="588" height="540" muted playsinline loop poster="pig-hd.jpg" src="pig-hd.mp4" aria-label="madp1g waving, running and jumping"></video>
 </header>
-<figure>
+<a class="demo-cue" href="#demo"><span>Watch demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+<figure id="demo">
 <video width="840" height="720" muted playsinline loop poster="fit.jpg" src="fit-hd.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
 <figcaption><button id="motion">Pause demos</button></figcaption></figure>
 </main>
