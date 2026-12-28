@@ -10,7 +10,11 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#101010;background:white;font:18px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-main{width:min(90%,1080px);margin:auto;padding:clamp(36px,6vw,90px) 0}
+main{width:min(90%,1080px);margin:auto;padding:16px 0 clamp(36px,6vw,90px)}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(22px,3vw,40px)}
+nav a{min-height:44px;min-width:44px;gap:7px;font-size:16px;font-weight:500;padding:0 4px}
+nav a:hover{background:white;text-decoration:underline;text-underline-offset:4px}
+nav svg{width:18px;height:18px}
 header{display:grid;grid-template-columns:53% 47%;align-items:center}
 h1{font:900 min(10.9vw,131px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.047em;margin:0 0 38px; color:black}
 h1 span{display:block;font:700 .57em/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:.28em 0 0 .04em}
@@ -37,7 +41,7 @@ figure{margin:clamp(24px,3vw,40px) auto 0;width:min(100%,660px);position:relativ
 figcaption{display:flex;justify-content:center;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.02em;padding:0}
 #motion{border-radius:24px;color:#545454;padding:9px 13px;font-size:14px;font-weight:400}
 @media(max-width:700px){
-main{padding-top:30px}
+main{padding-top:6px}
 header{display:flex;flex-direction:column;text-align:center}
 h1{font-size:clamp(62px,19vw,108px);margin-bottom:24px}
 .actions{justify-content:center;gap:12px}
@@ -52,6 +56,10 @@ figure{margin-top:30px}figcaption{font-size:14px}
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="6"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol></svg>
 <main>
+<nav aria-label="Roman Garipov">
+<a href="/" aria-label="Roman Garipov homepage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Roman Garipov</a>
+<a href="https://x.com/garipovroma" target="_blank" rel="noopener" aria-label="Roman Garipov on X">X<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</nav>
 <header>
 <div>
 <h1>madp1g<span>Codex pet</span></h1>
