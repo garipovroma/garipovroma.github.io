@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>madp1g — Codex pet</title>
+<meta name="description" content="Meet madp1g, a Codex pet. Install madp1g and watch a Python regression demo.">
+<meta property="og:image" content="https://garipovroma.github.io/madp1g/pig.jpg">
+<link rel="icon" href="pig.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#101010;background:white;font:18px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(90%,1080px);margin:auto;padding:clamp(36px,6vw,90px) 0}
+header{display:grid;grid-template-columns:53% 47%;align-items:center}
+h1{font:900 min(10.9vw,131px)/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.047em;margin:0 0 38px; color:black}
+h1 span{display:block;font:700 .57em/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:.28em 0 0 .04em}
+video{display:block;width:100%;height:auto;cursor:pointer}
+a,button{display:flex;align-items:center;justify-content:center;gap:12px;background:white;font:inherit;color:inherit;border:0;text-decoration:none;cursor:pointer}
+a:hover,button:hover{background:#f5f5f5}
+:focus-visible{outline:3px solid #0968df;outline-offset:2px;z-index:2}
+.install{position:relative;width:max-content;max-width:100%;z-index:3;font-size:20px;font-weight:500;margin-left:4px}
+.split{display:flex;border:1.5px solid #bcbcbc;border-radius:40px;height:60px}
+.split a{padding:0 20px 0 24px;border-radius:40px 0 0 40px}
+.split button{width:55px;border-left:1px solid #ddd;border-radius:0 40px 40px 0}
+[aria-expanded=true] svg{transform:rotate(180deg)}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{color:#1767e5;width:27px;height:27px}
+#options{position:absolute;top:calc(100% + 10px);left:0;width:100%;background:#fff;border:1px solid #bbb;padding:9px;border-radius:22px;box-shadow:0 14px 40px #0002}
+#options>:not(hr){width:100%;justify-content:flex-start;border-radius:14px;padding:14px}
+#options a{font-weight:600}
+hr{border:none;border-top:1px solid #ddd;margin:5px}
+figure{margin:clamp(44px,6vw,80px) auto 0;width:min(100%,660px);position:relative}
+figcaption{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.02em;border-top:1px solid #e6e6e6;padding:18px 0 0}
+#motion{border-radius:24px;color:#545454;padding:9px 13px;font-size:14px;font-weight:400}
+@media(max-width:700px){
+main{padding-top:30px}
+header{display:flex;flex-direction:column;text-align:center}
+h1{font-size:clamp(62px,19vw,108px);margin-bottom:24px}
+.install{margin:auto;font-size:17px}
+.split{height:52px}
+header video{width:min(92%,370px);margin:26px auto 0}
+figure{margin-top:30px}figcaption{font-size:14px}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="6"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol></svg>
+<main>
+<header>
+<div>
+<h1>madp1g<span>Codex pet</span></h1>
+<div class="install">
+<div class="split">
+<a id="adopt" href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Install in Codex</a>
+<button id="toggle" aria-expanded="false" aria-label="Installation options" aria-controls="options"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+</div>
+<div hidden id="options">
+<a href="https://chatgpt.com/s/sharepet_6b3258777e4c8191bc0009f154387c00"><svg class="logo" aria-hidden="true"><use href="#terminal"/></svg>Codex</a>
+<hr>
+<button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4H6a3 3 0 0 0-3 3v9"/></svg><span aria-live="polite">Copy prompt</span></button>
+</div>
+</div>
+</div>
+<video width="588" height="540" muted playsinline loop poster="pig.jpg" src="pig.mp4" aria-label="madp1g waving, running and jumping"></video>
+</header>
+<figure>
+<figcaption>Linear regression in Python<button id="motion">Pause demos</button></figcaption>
+<video width="840" height="720" muted playsinline loop poster="fit.jpg" src="fit.mp4" aria-label="A recorded prompt to madp1g followed by a separately computed fit for 48 random samples"></video>
+</figure>
+</main>
+<script>
+const $=s=>document.querySelector(s), toggle=$('#toggle'),menu=$('#options');
+function expand(open){menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open))}
+toggle.onclick=()=>expand(menu.hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.install'))expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){expand(false);toggle.focus()}});
+$('.install').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('.install').contains(e.relatedTarget))expand(false)});
+$('#copy').onclick=async()=>{
+ const message='Use Pets to adopt madp1g from '+$('#adopt').href+' and select it as my active pet. If I already have madp1g, select the existing one.';
+ try{await navigator.clipboard.writeText(message);$('#copy span').textContent='Copied!';setTimeout(()=>$('#copy span').textContent='Copy prompt',1800)}
+ catch{window.prompt('Copy this prompt',message)}
+};
+const videos=[...document.querySelectorAll('video')],motion=$('#motion');
+let playing=false;
+function play(on){
+ playing=on;motion.textContent=on?'Pause demos':'Play demos';
+ for(const video of videos){video.muted=true;if(on)video.play().catch(()=>{if(playing&&videos.every(v=>v.paused))play(false)});else video.pause()}
+}
+for(const el of [...videos,motion])el.onclick=()=>play(!playing);
+play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>
